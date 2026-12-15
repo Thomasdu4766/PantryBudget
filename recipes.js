@@ -33,5 +33,56 @@ const RECIPES = [
       { name: "Honey", amount: "1 tbsp", category: "Pantry" }
     ],
     instructions: "Mix sauce, coat chicken, bake or pan-sear. Steam broccoli. Serve with rice."
+  },
+  {
+    id: 3,
+    name: "Halloumi Shakshuka",
+    tags: ["vegetarian", "quick"],
+    time: 25,
+    costPerServing: 3.50,
+    protein: 22, carbs: 18, fat: 28,
+    ingredients: [
+      { name: "Halloumi cheese", amount: "8 oz", category: "Dairy" },
+      { name: "Eggs", amount: "4", category: "Dairy" },
+      { name: "Canned tomatoes", amount: "1 can", category: "Pantry" },
+      { name: "Bell peppers", amount: "2", category: "Produce" },
+      { name: "Onion", amount: "1", category: "Produce" },
+      { name: "Pita or bread", amount: "4 pieces", category: "Pantry" }
+    ],
+    instructions: "Sauté peppers and onion, add tomatoes. Nest eggs and halloumi, cover until eggs set."
+  },
+  {
+    id: 4,
+    name: "Prawn Saganaki",
+    tags: ["high-protein", "quick"],
+    time: 25,
+    costPerServing: 4.50,
+    protein: 28, carbs: 12, fat: 22,
+    ingredients: [
+      { name: "Large shrimp", amount: "1 lb", category: "Protein" },
+      { name: "Feta cheese", amount: "6 oz", category: "Dairy" },
+      { name: "Canned tomatoes", amount: "1 can", category: "Pantry" },
+      { name: "Garlic", amount: "4 cloves", category: "Produce" },
+      { name: "Olive oil", amount: "3 tbsp", category: "Pantry" },
+      { name: "Crusty bread", amount: "1 loaf", category: "Pantry" }
+    ],
+    instructions: "Sauté shrimp and garlic. Add tomatoes, top with feta, bake briefly. Serve with bread."
+  },
+  {
+    id: 5,
+    name: "Peanut Tofu Noodles",
+    tags: ["vegan", "quick", "budget"],
+    time: 25,
+    costPerServing: 2.40,
+    protein: 18, carbs: 52, fat: 16,
+    ingredients: [
+      { name: "Firm tofu", amount: "14 oz", category: "Protein" },
+      { name: "Rice noodles", amount: "8 oz", category: "Pantry" },
+      { name: "Peanut butter", amount: "1/3 cup", category: "Pantry" },
+      { name: "Soy sauce", amount: "3 tbsp", category: "Pantry" },
+      { name: "Lime", amount: "1", category: "Produce" },
+      { name: "Frozen vegetables", amount: "2 cups", category: "Produce" }
+    ],
+    instructions: "Cook noodles. Stir-fry tofu. Mix peanut sauce. Toss everything together."
   }
 ];
