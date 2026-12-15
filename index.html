@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PantryBudget | Budget Meal Planner</title>
+  <meta name="description" content="Plan a full week of budget-friendly dinners with a smart shopping list. Mark what you already have. Free, private, installable.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="icon.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="icon-192.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2d5a27">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PantryBudget">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="icon.jpg" alt="PantryBudget logo">
+      <div>
+        <h1>PantryBudget</h1>
+        <p>Week of dinners, priced to your budget</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="setup" class="card">
+      <h2>Plan your week</h2>
+      <p class="subtitle">Set a budget, mark pantry staples you already have, and get a 7-day dinner plan + shopping list. Everything stays on your device.</p>
+      
+      <form id="plan-form">
+        <div class="form-row">
+          <label>
+            Weekly budget ($)
+            <input type="number" id="budget" value="60" min="20" max="400" step="5">
+          </label>
+          <label>
+            People / servings
+            <input type="number" id="people" value="2" min="1" max="8">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Dietary focus
+            <select id="diet">
+              <option value="any">Any / mixed</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="high-protein">High protein</option>
+              <option value="quick">Quick (≤30 min)</option>
+              <option value="comfort">Comfort food</option>
+            </select>
+          </label>
+          <label>
+            Avoid ingredients
+            <input type="text" id="avoid" placeholder="e.g. cilantro, mushrooms, shellfish">
+          </label>
+        </div>
+
+        <details class="pantry-box">
+          <summary>Pantry staples I already have (won’t appear on list)</summary>
+          <div class="pantry-grid" id="pantry-checks">
+            <label class="check"><input type="checkbox" data-item="olive oil" checked> Olive oil</label>
+            <label class="check"><input type="checkbox" data-item="salt" checked> Salt</label>
+            <label class="check"><input type="checkbox" data-item="black pepper" checked> Black pepper</label>
+            <label class="check"><input type="checkbox" data-item="garlic" checked> Garlic</label>
+            <label class="check"><input type="checkbox" data-item="onion" checked> Onion</label>
+            <label class="check"><input type="checkbox" data-item="soy sauce"> Soy sauce</label>
+            <label class="check"><input type="checkbox" data-item="rice"> Rice</label>
+            <label class="check"><input type="checkbox" data-item="pasta"> Pasta</label>
+            <label class="check"><input type="checkbox" data-item="butter"> Butter</label>
+            <label class="check"><input type="checkbox" data-item="eggs"> Eggs</label>
+            <label class="check"><input type="checkbox" data-item="flour"> Flour</label>
+          </div>
+        </details>
+
+        <button type="submit" class="btn-primary">Generate My Week</button>
+      </form>
+    </section>
+
+    <section id="my-recipes" class="card">
+      <h2>My Recipes</h2>
+      <p class="subtitle">Add your own recipes. They are stored only on this device and can be used in plans and favorites.</p>
+      <form id="recipe-form">
+        <div class="form-row">
+          <label>Name <input type="text" id="r-name" required placeholder="e.g. Mom's Chili"></label>
+          <label>Time (min) <input type="number" id="r-time" value="30" min="5" max="180"></label>
+        </div>
+        <div class="form-row">
+          <label>Cost per serving ($) <input type="number" id="r-cost" value="3.00" step="0.10" min="0.5"></label>
+          <label>Protein (g) <input type="number" id="r-protein" value="20" min="0"></label>
+        </div>
+        <label>Tags
+          <input type="text" id="r-tags" placeholder="vegetarian, quick, comfort (comma separated)">
+        </label>
+        <label style="margin-top:0.5rem;">Ingredients (one per line: amount name)
+          <textarea id="r-ingredients" rows="4" placeholder="1 lb ground beef&#10;1 can kidney beans&#10;1 onion"></textarea>
+        </label>
+        <label style="margin-top:0.5rem;">Instructions
+          <textarea id="r-instructions" rows="3" placeholder="Brown the beef..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary" style="margin-top:0.75rem;">Save Recipe</button>
+      </form>
+      <div id="custom-list" style="margin-top:1rem;"></div>
+    </section>
+
+    <section id="favorites-section" class="card">
+      <h2>Favorites</h2>
+      <p class="subtitle">Star any meal to save it here. Favorites are preferred when generating a week.</p>
+      <div id="favorites-list"></div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="summary card">
+        <h2>Your Week</h2>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar" id="budget-bar"></div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Estimated total</span>
+            <span class="value" id="total-cost">$0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Per serving</span>
+            <span class="value" id="per-serving">$0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Avg protein</span>
+            <span class="value" id="avg-protein">—</span>
+          </div>
+        </div>
+        <p id="budget-note" class="note"></p>
+        <div class="actions">
+          <button id="regenerate" class="btn-secondary">New Week</button>
+          <button id="save-plan" class="btn-secondary">Save Plan</button>
+        </div>
+      </div>
+
+      <div id="meals" class="meals-grid"></div>
+
+      <div class="card">
+        <h2>Shopping List</h2>
+        <p class="subtitle">Grouped by aisle. Check items as you shop. Prices are rough estimates — verify at your store.</p>
+        <div id="shopping-list"></div>
+        <div class="list-total">
+          Estimated total: <strong id="list-total">$0</strong>
+        </div>
+        <button id="print-list" class="btn-secondary">Print / Save List</button>
+      </div>
+    </section>
+
+    <section class="card disclaimer">
+      <h3>Important notes</h3>
+      <ul>
+        <li>Educational tool with original recipe ideas. Costs, macros, and portions are approximate estimates only.</li>
+        <li>Not medical, nutritional, or dietary advice. Consult a professional for personal health needs.</li>
+        <li>Always check labels for allergens. You are responsible for food safety and suitability.</li>
+        <li>All data stays in your browser. No accounts, no tracking.</li>
+      </ul>
+      <p style="margin-top:0.75rem;"><a href="privacy.html">Privacy policy</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>PantryBudget — Original budget meal planner. Free to use and host. © 2026. Not affiliated with any other service.</p>
+  </footer>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
